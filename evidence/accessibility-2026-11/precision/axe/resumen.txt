@@ -1,0 +1,21 @@
+01-banco-lumen-acceso.html | violations | color-contrast | #usuario-ayuda
+01-banco-lumen-acceso.html | violations | label | #clave
+01-banco-lumen-acceso.html | violations | target-size | .ver
+02-banco-lumen-panel.html | violations | button-name | button:nth-child(1)
+02-banco-lumen-panel.html | violations | button-name | button:nth-child(2)
+02-banco-lumen-panel.html | violations | color-contrast | #saldo-titulo
+03-banco-lumen-transferencia.html | violations | color-contrast | #concepto-ayuda
+03-banco-lumen-transferencia.html | violations | label | #iban
+03-banco-lumen-transferencia.html | violations | target-size | .limpiar
+04-banco-lumen-error.html | violations | color-contrast | .aviso > p
+04-banco-lumen-error.html | violations | label | #codigo
+04-banco-lumen-error.html | violations | target-size | a[href="tel:+34900000000"]
+04-banco-lumen-error.html | violations | target-size | a[href$="#chat"]
+05-fdr-panel-agente-empleo.html | violations | button-name | .icono-btn
+05-fdr-panel-agente-empleo.html | violations | color-contrast | li:nth-child(1) > .meta
+05-fdr-panel-agente-empleo.html | violations | color-contrast | li:nth-child(2) > .meta
+05-fdr-panel-agente-empleo.html | violations | color-contrast | li:nth-child(3) > .meta
+06-fdr-formulario-preferencias.html | violations | color-contrast | .btn-secundario
+06-fdr-formulario-preferencias.html | violations | label | #salario
+06-fdr-formulario-preferencias.html | violations | target-size | .sw
+06-fdr-formulario-preferencias.html | violations | target-size | .info

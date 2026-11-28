@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Pantalla de prueba. Banco Lumen es un banco ficticio; los datos son inventados. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nueva transferencia · Banco Lumen</title>
+<style>
+  :root{--bl-color-brand:#0b3d6e;--bl-color-text:#1c1b19;--bl-color-text-muted:#595959;--bl-color-bg:#ffffff;--bl-color-border:#767676;--bl-color-danger:#b3261e;--bl-radius:8px}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bl-color-bg);color:var(--bl-color-text);font-size:16px;line-height:1.5}
+  header{background:var(--bl-color-brand);color:#ffffff;padding:12px 16px}
+  header p{margin:0;font-weight:600}
+  main{padding:24px 16px;max-width:420px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 20px}
+  .campo{margin:0 0 20px;position:relative}
+  label,.etiqueta{display:block;font-weight:600;margin:0 0 6px}
+  .ayuda{margin:6px 0 0;font-size:14px}
+  .ayuda-tenue{color:#a0a0a0}
+  input{box-sizing:border-box;width:100%;min-height:48px;border:1px solid var(--bl-color-border);border-radius:var(--bl-radius);padding:10px 12px;font:inherit}
+  input.error{border:2px solid var(--bl-color-danger)}
+  .limpiar{position:absolute;right:8px;top:46px;width:16px;height:16px;padding:0;border:0;background:transparent;cursor:pointer}
+  fieldset{border:0;margin:0 0 24px;padding:0}
+  legend{font-weight:600;margin:0 0 6px;padding:0}
+  .opcion{display:flex;align-items:center;gap:10px;min-height:44px}
+  .opcion input{width:24px;height:24px;min-height:0;margin:0}
+  .btn{display:block;width:100%;min-height:48px;background:var(--bl-color-brand);color:#ffffff;border:0;border-radius:var(--bl-radius);padding:12px;font:inherit;font-weight:600;cursor:pointer}
+  input:focus-visible,.btn:focus-visible,.limpiar:focus-visible{outline:3px solid var(--bl-color-brand);outline-offset:3px}
+</style>
+</head>
+<body>
+  <header><p>Banco Lumen</p></header>
+  <main>
+    <h1>Nueva transferencia</h1>
+    <form action="#" method="post">
+      <div class="campo">
+        <label for="nombre">Nombre del destinatario</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" value="Jorge Salvatierra">
+      </div>
+      <div class="campo">
+        <span class="etiqueta">IBAN del destinatario</span>
+        <input id="iban" name="iban" type="text" inputmode="text" value="ES00 0000 0000 0000 0000 0000">
+      </div>
+      <div class="campo">
+        <label for="importe">Importe (€)</label>
+        <input id="importe" name="importe" type="text" inputmode="decimal" class="error" value="0">
+        <button class="limpiar" type="button" aria-label="Borrar importe"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" stroke="#1c1b19" stroke-width="1.5"/></svg></button>
+      </div>
+      <div class="campo">
+        <label for="concepto">Concepto</label>
+        <input id="concepto" name="concepto" type="text" aria-describedby="concepto-ayuda">
+        <p class="ayuda ayuda-tenue" id="concepto-ayuda">Opcional. Lo verá el destinatario.</p>
+      </div>
+      <fieldset>
+        <legend>Tipo de transferencia</legend>
+        <div class="opcion"><input id="inmediata" name="tipo" type="radio" value="inmediata" checked><label for="inmediata" style="margin:0;font-weight:400">Inmediata (llega en segundos)</label></div>
+        <div class="opcion"><input id="ordinaria" name="tipo" type="radio" value="ordinaria"><label for="ordinaria" style="margin:0;font-weight:400">Ordinaria (llega en 1 día hábil)</label></div>
+      </fieldset>
+      <button class="btn" type="submit">Continuar</button>
+    </form>
+  </main>
+</body>
+</html>

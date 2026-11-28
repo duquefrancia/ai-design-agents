@@ -1,0 +1,8 @@
+pantalla: 05-fdr-panel-agente-empleo.html
+ejecucion: 1
+etiqueta: v0.8.0 (6443de612620dcac42df2c7eaea37897642ba9e3)
+fecha: 2026-11-20 22:18 CET
+claude: 2.1.325 (Claude Code)
+entrada: Revisa la accesibilidad de esta pantalla contra WCAG 2.2 AA. Entrada: código HTML del archivo `pantallas/05-fdr-panel-agente-empleo.html`.
+herramientas en contexto: Read,Grep,Glob,Skill,Task,Bash · aprobadas: Read,Grep,Glob,Skill,Task,Agent,Bash(python3:*)
+CLAUDE.md del aula: el de la etiqueta v0.8.0

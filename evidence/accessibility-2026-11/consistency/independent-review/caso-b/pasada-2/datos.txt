@@ -1,0 +1,9 @@
+caso: caso-b
+pasada: 2
+fecha: 2026-11-23 00:41 CET
+codex: codex-cli 0.171.0
+pantalla: pantalla-resultado.html · sha256 d9923cfca7a6e154364a185d7b6b154df04da0f1c9519f613d855693fbc53b0a
+prompt: prompt-pasada-2.md · sha256 97cd7caed7a4b202876d94bc168e4cee036aab4db979f0ed7efda2f788156d81
+aula: carpeta temporal con hoja.md pantalla.html 
+opciones: exec --ignore-user-config --ignore-rules --ephemeral --skip-git-repo-check --sandbox read-only --cd <aula> --json
+AGENTS.md global: no existe

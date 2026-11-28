@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Pantalla de prueba con el sistema FDR. Ofertas y empresas ficticias. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cola de revisión · Agente de empleo</title>
+<style>
+  :root{--fdr-color-background-canvas:#ffffff;--fdr-color-background-subtle:#f5f5f7;--fdr-color-text-primary:#111111;--fdr-color-text-secondary:#5c564e;--fdr-color-text-tertiary:#6b6b6b;--fdr-color-text-accent:#b51f64;--fdr-color-border-control:#858585;--fdr-color-border-decorative:#e5e5e5;--fdr-color-border-focus:#b51f64;--fdr-color-action-primary-background:#111111;--fdr-color-action-primary-text:#f2f2f0;--fdr-color-feedback-success-fill:#34944f;--fdr-color-feedback-warning-fill:#a87400;--fdr-color-feedback-critical-fill:#a8221a;--fdr-radius-sm:4px;--fdr-radius-lg:16px}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--fdr-color-background-canvas);color:var(--fdr-color-text-primary);font-size:16px;line-height:1.5}
+  main{padding:32px 24px;max-width:760px;margin:0 auto}
+  .overline{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fdr-color-text-accent);margin:0 0 8px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:32px;line-height:40px;margin:0 0 8px}
+  .intro{color:var(--fdr-color-text-secondary);margin:0 0 24px}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 24px}
+  .chip{min-height:32px;padding:4px 12px;border:1px solid var(--fdr-color-border-control);border-radius:999px;background:var(--fdr-color-background-canvas);font:inherit;font-size:14px;cursor:pointer}
+  .chip[aria-pressed=true]{background:var(--fdr-color-text-primary);color:var(--fdr-color-action-primary-text);border-color:var(--fdr-color-text-primary)}
+  .icono-btn{width:40px;height:40px;border:1px solid var(--fdr-color-border-control);border-radius:var(--fdr-radius-sm);background:var(--fdr-color-background-canvas);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-left:auto}
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .oferta{border:1px solid var(--fdr-color-border-decorative);border-radius:var(--fdr-radius-lg);padding:24px;display:grid;gap:12px}
+  .oferta h2{font-size:20px;line-height:28px;font-weight:500;margin:0}
+  .meta{margin:0;font-size:14px;color:#b0b0b0}
+  .fila{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .estado{display:inline-flex;align-items:center;gap:8px}
+  .punto{width:12px;height:12px;border-radius:6px;display:inline-block}
+  .p-ok{background:var(--fdr-color-feedback-success-fill)}
+  .p-aviso{background:var(--fdr-color-feedback-warning-fill)}
+  .p-no{background:var(--fdr-color-feedback-critical-fill)}
+  .encaje{font-size:14px;color:var(--fdr-color-text-secondary);margin:0}
+  .encaje strong{color:var(--fdr-color-text-primary)}
+  .btn{min-height:40px;padding:8px 16px;border:0;border-radius:var(--fdr-radius-sm);background:var(--fdr-color-action-primary-background);color:var(--fdr-color-action-primary-text);font:inherit;font-size:14px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .btn:focus{outline:none}
+  .chip:focus-visible,.icono-btn:focus-visible{outline:2px solid var(--fdr-color-border-focus);outline-offset:2px}
+  .nota{margin:24px 0 0;font-size:14px;color:var(--fdr-color-text-tertiary)}
+</style>
+</head>
+<body>
+  <main>
+    <p class="overline">Agente de empleo · Cola de revisión</p>
+    <h1>Ofertas para revisar</h1>
+    <p class="intro">Nada se envía sin tu revisión. Abre cada oferta, comprueba los datos y decide.</p>
+    <div class="filtros" role="group" aria-label="Filtrar por estado">
+      <button class="chip" type="button" aria-pressed="true">Todas</button>
+      <button class="chip" type="button" aria-pressed="false">Pendientes</button>
+      <button class="chip" type="button" aria-pressed="false">Descartadas</button>
+      <button class="icono-btn" type="button"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 4v12M3 13l3 3 3-3M14 16V4M11 7l3-3 3 3" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <ul>
+      <li class="oferta">
+        <h2>Senior Product Designer · Design Systems</h2>
+        <p class="meta">Estudio Ámbar (ficticia) · Remoto en Europa · Publicada hace 2 días</p>
+        <div class="fila">
+          <span class="estado"><span class="punto p-ok" aria-hidden="true"></span></span>
+          <p class="encaje">Encaje: <strong>86 / 100</strong></p>
+          <button class="btn" type="button">Revisar</button>
+        </div>
+      </li>
+      <li class="oferta">
+        <h2>Lead UX Designer · Banca digital</h2>
+        <p class="meta">Norte Fintech (ficticia) · Híbrido, Madrid · Publicada hace 5 días</p>
+        <div class="fila">
+          <span class="estado"><span class="punto p-aviso" aria-hidden="true"></span></span>
+          <p class="encaje">Encaje: <strong>71 / 100</strong></p>
+          <button class="btn" type="button">Revisar</button>
+        </div>
+      </li>
+      <li class="oferta">
+        <h2>Product Designer · Salud</h2>
+        <p class="meta">Clínica Orión (ficticia) · Presencial, Barcelona · Publicada hace 9 días</p>
+        <div class="fila">
+          <span class="estado"><span class="punto p-no" aria-hidden="true"></span></span>
+          <p class="encaje">Encaje: <strong>42 / 100</strong></p>
+          <button class="btn" type="button">Revisar</button>
+        </div>
+      </li>
+    </ul>
+    <p class="nota">Datos de ejemplo: ofertas y empresas inventadas.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Pantalla de prueba. Banco Lumen es un banco ficticio; los datos son inventados. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No se ha podido completar la transferencia · Banco Lumen</title>
+<style>
+  :root{--bl-color-brand:#0b3d6e;--bl-color-text:#1c1b19;--bl-color-text-muted:#595959;--bl-color-bg:#ffffff;--bl-color-border:#767676;--bl-color-danger:#b3261e;--bl-color-danger-bg:#fdecea;--bl-radius:8px}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bl-color-bg);color:var(--bl-color-text);font-size:16px;line-height:1.5}
+  header{background:var(--bl-color-brand);color:#ffffff;padding:12px 16px}
+  header p{margin:0;font-weight:600}
+  main{padding:24px 16px;max-width:420px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 12px}
+  .aviso{display:flex;gap:8px;align-items:flex-start;background:var(--bl-color-danger-bg);border:1px solid var(--bl-color-danger);border-radius:8px;padding:12px;margin:0 0 20px}
+  .aviso svg{flex:none;margin-top:2px}
+  .aviso p{margin:0;color:#e57373}
+  .campo{margin:0 0 20px}
+  label{display:block;font-weight:600;margin:0 0 6px}
+  input{box-sizing:border-box;width:100%;min-height:48px;border:1px solid var(--bl-color-border);border-radius:var(--bl-radius);padding:10px 12px;font:inherit;letter-spacing:.2em}
+  .btn{display:block;width:100%;min-height:48px;background:var(--bl-color-brand);color:#ffffff;border:0;border-radius:var(--bl-radius);padding:12px;font:inherit;font-weight:600;cursor:pointer;margin:0 0 12px}
+  .btn-sec{background:#ffffff;color:var(--bl-color-brand);border:2px solid var(--bl-color-brand)}
+  .btn-reintentar{outline:none}
+  .btn-reintentar:focus{outline:none;box-shadow:none}
+  .ayuda-titulo{font-size:16px;margin:16px 0 8px}
+  .ayuda{display:flex;align-items:center;gap:2px}
+  .ayuda a{color:var(--bl-color-brand)}
+  .icono{display:flex;width:18px;height:18px;align-items:center;justify-content:center}
+  input:focus-visible,.btn-sec:focus-visible,.ayuda a:focus-visible{outline:3px solid var(--bl-color-brand);outline-offset:3px}
+</style>
+</head>
+<body>
+  <header><p>Banco Lumen</p></header>
+  <main>
+    <h1>No se ha podido completar la transferencia</h1>
+    <div class="aviso" role="alert">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10" fill="#b3261e"/><path d="M10 5v6M10 14v1" stroke="#ffffff" stroke-width="2"/></svg>
+      <p>El código de verificación ha caducado. No se ha enviado dinero. Pide un código nuevo e inténtalo otra vez.</p>
+    </div>
+    <div class="campo">
+      <label for="cod">Código de verificación nuevo (6 cifras)</label>
+      <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code">
+    </div>
+    <button class="btn btn-reintentar" type="button">Reintentar la transferencia</button>
+    <button class="btn btn-sec" type="button">Cancelar y volver al inicio</button>
+    <h2 class="ayuda-titulo">¿Necesitas ayuda?</h2>
+    <div class="ayuda">
+      <a class="icono" href="tel:+34900000000" aria-label="Llamar a atención al cliente"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 1l2 3-1.5 1.5a8 8 0 004 4L9 8l3 2-1 3C6 13 1 8 1 2z" fill="#0b3d6e"/></svg></a>
+      <a class="icono" href="#chat" aria-label="Abrir el chat de ayuda"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 2h12v8H5l-3 3v-3H1z" fill="#0b3d6e"/></svg></a>
+    </div>
+  </main>
+</body>
+</html>

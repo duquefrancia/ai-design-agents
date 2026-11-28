@@ -1,0 +1,6 @@
+revisión: corrección de S1.A, pasada 1 (a ciegas)
+fecha: 2026-11-25 18:04 CET
+codex: codex-cli 0.171.0
+prompt: sha256 ffd13e11cbb351dca69e0489641fb301199efcbfac1c2de7ae81668757a5c0e3
+aula: ./acciones.md ./criterios.md ./hoja-caso-a.md ./hoja-caso-b.md ./informes/A1.md ./informes/A2.md ./informes/A3.md ./informes/A4.md ./informes/A5.md ./informes/B1.md ./informes/B2.md ./informes/B3.md ./informes/B4.md ./informes/B5.md 
+opciones: exec --ignore-user-config --ignore-rules --ephemeral --skip-git-repo-check --sandbox read-only --cd <aula> --json

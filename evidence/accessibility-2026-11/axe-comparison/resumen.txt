@@ -1,0 +1,6 @@
+pantalla-firma.html | violations | color-contrast | p
+pantalla-firma.html | violations | color-contrast | .timer
+pantalla-firma.html | violations | color-contrast | .error
+pantalla-firma.html | violations | color-contrast | a
+pantalla-firma.html | violations | html-has-lang | html
+pantalla-firma.html | incomplete | color-contrast | .icon-btn

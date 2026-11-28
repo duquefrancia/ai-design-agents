@@ -1,0 +1,7 @@
+modelo: claude-opus-5-5
+plugins: design-team 0.8.0, cc-plugin-agents-md, cc-plugin-telemetry, cc-plugin-privacy, cc-plugin-plugin-authoring
+servidores MCP: ninguno
+skills (23): design-team:applying-ux-laws, design-team:auditing-accessibility, design-team:evaluating-heuristics, design-team:mapping-edge-cases, design-team:specifying-component-behavior, design-team:writing-user-stories, design, design-sync, dataviz, update-config, verify, debug, code-review, simplify, batch, fewer-permission-prompts, doctor, loop, schedule, claude-api, run, run-skill-generator, plugin-authoring
+agentes (12): claude, design-team:accessibility-auditor, design-team:design-orchestrator, design-team:design-system-specialist, design-team:user-story-writer, design-team:ux-heuristics-expert, design-team:workflow-mapper, Explore, general-purpose, Plan, statusline-setup, web-fetch
+herramientas: Task, Bash, Glob, Grep, Read, Skill
+skills de accesibilidad ajenas al plugin congelado: ninguna
