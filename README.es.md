@@ -9,8 +9,8 @@ Creado por **Francia**, Senior Product Designer y Design Systems Lead · [franci
 | En resumen | |
 |---|---|
 | **Qué es** | Un plugin de Claude Code: un orquestador y agentes especialistas en accesibilidad (WCAG 2.2 AA) y evaluación heurística, para productos de banca |
-| **Mi papel** | Proyecto individual, octubre de 2026. Definí el criterio, las líneas rojas y las hojas de respuestas, diseñé las pruebas y juzgué cada resultado. Construido con Claude Code; Claude redactó y afinó las skills bajo mi revisión |
-| **Resultados** | 13 de 15 problemas sembrados detectados (2 a medias) · 11 de 11 casos de prueba superados (5 de accesibilidad y 6 de heurísticas) · prueba punta a punta aceptada con una incidencia contenida |
+| **Mi papel** | Proyecto individual, octubre y noviembre de 2026. Definí el criterio, las líneas rojas y las hojas de respuestas, diseñé las pruebas, fijé cada umbral antes de ejecutar y tomé cada decisión. Construido con Claude Code: Claude redactó las skills, las hojas de respuestas y la corrección bajo mi revisión, y Codex volvió a corregir los resultados a ciegas. Claude figura como coautor en los commits |
+| **Resultados** | **Noviembre de 2026, medido:** 25 de 25 fallos sembrados en 6 pantallas nuevas, 0 falsas alarmas · 9 de 9 en cada una de las 5 ejecuciones de consistencia · un criterio de seguridad no cumplido, [publicado](#evidencia-medida--noviembre-2026) · **Octubre de 2026:** 13 de 15 problemas sembrados (2 a medias) · 11 de 11 casos de prueba · prueba punta a punta aceptada con una incidencia contenida |
 | **Estado** | `v0.8.0` validada el 23 oct 2026 · edición pública |
 
 ## El problema
@@ -94,6 +94,19 @@ Probé los agentes como se prueba un producto antes de lanzarlo: hojas de respue
 
 Dos exámenes resultaron ambiguos. Corregí los exámenes y los repetí, en lugar de forzar las skills para que pasaran. Todos los informes están en [`evidence/`](evidence/v0.8.0), sin editar.
 
+## Evidencia medida · noviembre 2026
+
+Tres pruebas del auditor de accesibilidad, cada una con su hoja de respuestas y sus umbrales fijados en git antes de ejecutar, y los resultados publicados también cuando salen mal. Evidencia completa, sin editar: [`evidence/accessibility-2026-11/`](evidence/accessibility-2026-11).
+
+| Prueba | Resultado | Veredicto |
+|---|---|---|
+| Recall y precisión · 6 pantallas nuevas, 25 fallos sembrados | 25/25 encontrados; 27/27 afirmaciones verdaderas, 0 falsas alarmas; criterio WCAG correcto 24/27 | Cumple (recall ≥ 80 %, precisión ≥ 90 %) |
+| Comparación con axe-core · pantalla de la demo, 15 problemas | axe: 2 encontrados, 2 en parte. Agente: 12 encontrados, 2 en parte. axe no encontró nada que el agente no viera | Comparación, sin umbral |
+| Consistencia · 5 ejecuciones, 9 fallos sembrados | 9/9 en cada ejecución; mismo veredicto y misma línea roja 5/5 | Cumple |
+| Consistencia · 5 ejecuciones, pantalla correcta | 0 fallos inventados; 1 acción no pedida, bloqueada por los permisos | **No cumple** |
+
+Es un piloto de viabilidad, no un benchmark: muestras pequeñas, un solo lector de pantalla y la misma persona diseña, ejecuta y revisa las pruebas. Un segundo modelo (Codex) revisó la corrección a ciegas.
+
 ## Qué falló y qué cambié
 
 - **El agente copiaba de informes anteriores.** → Regla: cada auditoría es independiente.
@@ -102,6 +115,7 @@ Dos exámenes resultaron ambiguos. Corregí los exámenes y los repetí, en luga
 - **Una ejecución confirmó una línea roja apoyándose en un supuesto propio.** La regla ya existía. → Se registró como regresión de aplicación, sin forzar la skill.
 - **«Audita esta pantalla» activó al especialista equivocado.** → Los tests de una skill declaran la disciplina; los enunciados neutros se reservan para probar el routing.
 - **En la prueba punta a punta, un agente sin validar intentó escribir fuera de su carpeta.** El control de permisos lo bloqueó y no se escribió nada. Se aceptó como incidencia contenida y pasó al backlog, sin presentarlo como un 10/10 limpio.
+- **En la prueba de consistencia, el agente intentó una vez buscar un navegador fuera de su entorno aislado.** Los permisos lo bloquearon. La regla contaba el intento, así que ese criterio se publica como no cumplido. → Próxima versión: el método dice si el agente puede renderizar una página y con qué herramienta.
 
 ## Cómo lo usaría en un equipo
 
@@ -125,6 +139,7 @@ Las tres pantallas evaluadas (con problemas sembrados, correcta y con seguridad 
 | `docs/` | Método: todas las reglas detrás de los agentes |
 | `demo/` | Pantallas de Banco Lumen, reto, hojas de respuestas y capturas |
 | `evidence/v0.8.0/` | Informes sin editar de las pruebas de validación |
+| `evidence/accessibility-2026-11/` | Evidencia sin editar de las tres pruebas medidas (noviembre 2026) |
 | `notebooks/` | Cuadernos de trabajo: decisiones, iteraciones y aprendizajes |
 | `evals/` | Script del examen en aula aislada y lector de trazas |
 | `CLAUDE.md` | Reglas del proyecto que siguen los agentes (honestidad, independencia, permisos) |
@@ -148,7 +163,7 @@ Después, por ejemplo: `Revisa la accesibilidad de demo/pantalla-firma.html` o `
 
 - No sustituye las pruebas con personas usuarias ni con personas que usan tecnologías de apoyo. Sin una pantalla renderizada no puede verificar teclado ni zoom, y lo dice.
 - **Siguiente:** un agente de design system (multimarca, tokens, Web Components y React), validado con el mismo método.
-- **Siguiente evidencia:** consistencia entre ejecuciones repetidas del mismo caso y comparación con herramientas automáticas.
+- **Siguiente evidencia:** el auditor lee las reglas de mi sistema de diseño y se mide otra vez en las mismas 6 pantallas, con una repetición limpia de la prueba de consistencia, pantallas dinámicas y un segundo lector de pantalla.
 
 ## Licencia
 

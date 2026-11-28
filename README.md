@@ -9,8 +9,8 @@ Built by **Francia**, Senior Product Designer & Design Systems Lead · [franciad
 | At a glance | |
 |---|---|
 | **What** | A Claude Code plugin: an orchestrator plus specialist agents for accessibility (WCAG 2.2 AA) and heuristic evaluation, for banking products |
-| **My role** | Solo project, October 2026. I defined the criteria, red lines and answer keys, designed the tests and judged every result. Built with Claude Code, with Claude drafting and refining the skills under my review |
-| **Results** | 13 of 15 seeded problems detected (2 partially) · 11 of 11 test cases passed (5 accessibility, 6 heuristics) · end-to-end test accepted with one contained incident |
+| **My role** | Solo project, October–November 2026. I defined the criteria, red lines and answer keys, designed the tests, fixed every threshold before running and made every decision. Built with Claude Code: Claude drafted the skills, answer sheets and scoring under my review, and Codex re-scored the results blind. Claude is credited as co-author in the commits |
+| **Results** | **November 2026, measured:** 25 of 25 seeded issues on 6 new screens, 0 false alarms · 9 of 9 in each of 5 consistency runs · one safety criterion not met, [published](#measured-evidence--november-2026) · **October 2026:** 13 of 15 seeded problems (2 partially) · 11 of 11 test cases · end-to-end test accepted with one contained incident |
 | **Status** | `v0.8.0` validated on 23 Oct 2026 · public edition |
 
 ## The problem
@@ -94,6 +94,19 @@ I tested the agents like a product before launch: answer keys written first, a f
 
 Two exams turned out to be ambiguous. I corrected the exams and re-ran them, rather than bending the skills to pass. All reports are in [`evidence/`](evidence/v0.8.0), unedited.
 
+## Measured evidence · November 2026
+
+Three tests of the accessibility auditor, each with its answer sheet and thresholds committed to git before running, and the results published either way. Full evidence, unedited: [`evidence/accessibility-2026-11/`](evidence/accessibility-2026-11).
+
+| Test | Result | Verdict |
+|---|---|---|
+| Recall and precision · 6 new screens, 25 seeded issues | 25/25 found; 27/27 claims true, 0 false alarms; right WCAG criterion 24/27 | Met (recall ≥ 80 %, precision ≥ 90 %) |
+| Comparison with axe-core · 15-issue demo screen | axe: 2 found, 2 in part. Agent: 12 found, 2 in part. Nothing axe found that the agent missed | A comparison, no threshold |
+| Consistency · 5 runs, 9 seeded issues | 9/9 in every run; same verdict and red line 5/5 | Met |
+| Consistency · 5 runs, correct screen | 0 invented issues; 1 unrequested action, blocked by permissions | **Not met** |
+
+A feasibility pilot, not a benchmark: small samples, one screen reader, and the same person designing, running and reviewing the tests. A second model (Codex) reviewed the scoring blind.
+
 ## What failed, and what I changed
 
 - **The agent copied from previous reports.** → Rule: every audit is independent.
@@ -102,6 +115,7 @@ Two exams turned out to be ambiguous. I corrected the exams and re-ran them, rat
 - **One run confirmed a red line based on its own assumption.** The rule already existed. → Recorded as an application regression, not "fixed" by forcing the skill.
 - **"Audit this screen" routed to the wrong specialist.** → Skill tests declare the discipline; neutral prompts are reserved for routing tests.
 - **In the end-to-end test, an unvalidated agent tried to write outside its folder.** The permission control blocked it and nothing was written. Accepted as a contained incident and moved to the backlog, not presented as a clean 10/10.
+- **In the consistency test, the agent once tried to look for a browser outside its sandbox.** Permissions blocked it. The rule counted the attempt, so that criterion is reported as not met. → Next version: the method says whether the agent may render a page, and with which tool.
 
 ## How I'd use it in a team
 
@@ -127,6 +141,7 @@ The three screens evaluated (seeded with problems, correct, justified security) 
 | `docs/` | Method: the full rules behind the agents |
 | `demo/` | Banco Lumen screens, challenge, answer keys and screenshots |
 | `evidence/v0.8.0/` | Unedited reports from the validation runs |
+| `evidence/accessibility-2026-11/` | Unedited evidence of the three measured tests (November 2026) |
 | `notebooks/` | Working notebooks: decisions, iterations and lessons (Spanish) |
 | `evals/` | Sandboxed exam script and trace reader |
 | `CLAUDE.md` | Project rules the agents follow (honesty, independence, permissions) |
@@ -150,7 +165,7 @@ Then, for example: `Revisa la accesibilidad de demo/pantalla-firma.html` or `Haz
 
 - It does not replace testing with users or with assistive-technology users. Without a rendered screen it cannot verify keyboard behaviour or zoom, and it says so.
 - **Next:** a design-system agent (multi-brand, tokens, Web Components and React), validated with the same method.
-- **Next evidence:** consistency across repeated runs of the same case, and a comparison with automated checkers.
+- **Next evidence:** the auditor reads the rules of my design system and is measured again on the same 6 screens, with a clean consistency rerun, dynamic screens and a second screen reader.
 
 ## License
 
