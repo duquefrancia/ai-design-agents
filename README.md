@@ -161,6 +161,12 @@ Then, for example: `Revisa la accesibilidad de demo/pantalla-firma.html` or `Haz
 
 **Public edition:** derived from the validated v0.8.0. Two accessibility reference files that cite real banks were removed. The orchestrator references three specialists that are not included yet.
 
+**What is measured and what is not:**
+- **Measured in November 2026:** the accessibility auditor (precision, comparison with axe and consistency). See [`evidence/accessibility-2026-11/`](evidence/accessibility-2026-11).
+- **Checked in October against answer keys, not measured again:** the heuristics expert and the orchestrator.
+
+**Support:** this is a portfolio project, not a supported product. I read issues once a month, with no response commitment, and I do not accept pull requests.
+
 ## Limits and roadmap
 
 - It does not replace testing with users or with assistive-technology users. Without a rendered screen it cannot verify keyboard behaviour or zoom, and it says so.
@@ -169,4 +175,4 @@ Then, for example: `Revisa la accesibilidad de demo/pantalla-firma.html` or `Haz
 
 ## License
 
-© 2026 Francia D La Rosa. **All rights reserved.** You may view and evaluate this work. Reproduction, modification, redistribution or reuse, including for training AI models, requires written permission. See [LICENSE](LICENSE).
+© 2026 Francia D La Rosa. **All rights reserved.** You may view this work, link to it and evaluate it, meaning read it and run the plugin locally on the included Banco Lumen demo. Reproduction, modification, redistribution or reuse, including for training AI models, requires written permission. See [LICENSE](LICENSE).

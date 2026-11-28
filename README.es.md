@@ -159,6 +159,12 @@ Después, por ejemplo: `Revisa la accesibilidad de demo/pantalla-firma.html` o `
 
 **Edición pública:** deriva de la versión validada 0.8.0. Se han retirado dos archivos de referencia de accesibilidad que citan bancos reales. El orquestador menciona tres especialistas que todavía no se incluyen.
 
+**Qué está medido y qué no:**
+- **Medido en noviembre de 2026:** el auditor de accesibilidad (precisión, comparación con axe y consistencia). Ver [`evidence/accessibility-2026-11/`](evidence/accessibility-2026-11).
+- **Comprobado en octubre contra hojas de respuestas, sin medir otra vez:** el experto en heurísticas y el orquestador.
+
+**Soporte:** es un proyecto de portfolio, no un producto con soporte. Leo las issues una vez al mes, sin compromiso de respuesta, y no acepto pull requests.
+
 ## Límites y siguientes pasos
 
 - No sustituye las pruebas con personas usuarias ni con personas que usan tecnologías de apoyo. Sin una pantalla renderizada no puede verificar teclado ni zoom, y lo dice.
@@ -167,4 +173,4 @@ Después, por ejemplo: `Revisa la accesibilidad de demo/pantalla-firma.html` o `
 
 ## Licencia
 
-© 2026 Francia D La Rosa. **Todos los derechos reservados.** Puedes ver y evaluar este trabajo. Reproducirlo, modificarlo, redistribuirlo o reutilizarlo, también para entrenar modelos de IA, requiere permiso por escrito. Ver [LICENSE](LICENSE).
+© 2026 Francia D La Rosa. **Todos los derechos reservados.** Puedes ver este trabajo, enlazarlo y evaluarlo, es decir, leerlo y ejecutar el plugin en local sobre la demo de Banco Lumen incluida. Reproducirlo, modificarlo, redistribuirlo o reutilizarlo, también para entrenar modelos de IA, requiere permiso por escrito. Ver [LICENSE](LICENSE).
